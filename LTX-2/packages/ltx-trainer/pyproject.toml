@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Matan Ben-Yosef", email = "mbyosef@lightricks.com" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "ltx-core",
     "accelerate>=1.2.1",
