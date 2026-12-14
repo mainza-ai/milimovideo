@@ -17,7 +17,7 @@ pycocotools
 einops==0.8.1
 transformers==5.23.0
 safetensors==0.8.0
-accelerate==1.12.0
+accelerate==1.16.0
 fire
 sentencepiece
 diffusers==0.40.0
