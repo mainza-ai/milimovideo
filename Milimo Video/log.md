@@ -1984,3 +1984,10 @@ Documentation pass over the delivered performance/memory work:
   both plans and audits; updated memory-slots, architecture, data-models,
   prompt-enhancement, frontend-state, nle-timeline, studio-shell, overview, and
   the implementation-plan gate row.
+
+## [2026-12-13] action | Dependabot security sweep: npm, Cargo, LTX-2 lock, sam3 dev pins
+- **web-app:** `npm audit fix` plus `typescript-eslint` 8.75.0 (patched minimatch); npm audit now 0 vulnerabilities. Verified with tsc, ESLint (0 errors), 118 Vitest tests, Vite build, and the bundle budget.
+- **src-tauri:** `cookie` 0.18.2 -> 0.18.4; `cargo check` passes. `glib` left at 0.18.5 (Linux-only GTK transitive dep; the 0.20 fix is incompatible with gtk 0.18).
+- **LTX-2/uv.lock:** targeted `uv lock --upgrade-package` for certifi, filelock, fsspec, GitPython, idna, pillow, pillow-heif, protobuf, Pygments, pytest, requests, setuptools, torch, transformers, urllib3, virtualenv, accelerate; `uv lock --check` passes.
+- **sam3:** dev pins `black==26.10.1`, `gitpython==3.2.1`.
+- **backend/flux2:** `accelerate` 1.12.0 -> 1.16.0 (outside the advisory range); 270 backend tests pass. `torch==2.10.0` kept: the CVE is local-only and low, and torchaudio's latest release (2.11.1) targets torch 2.11 ABI, so a 2.13 jump would risk the audio VAE unverified.
