@@ -1991,3 +1991,6 @@ Documentation pass over the delivered performance/memory work:
 - **LTX-2/uv.lock:** targeted `uv lock --upgrade-package` for certifi, filelock, fsspec, GitPython, idna, pillow, pillow-heif, protobuf, Pygments, pytest, requests, setuptools, torch, transformers, urllib3, virtualenv, accelerate; `uv lock --check` passes.
 - **sam3:** dev pins `black==26.10.1`, `gitpython==3.2.1`.
 - **backend/flux2:** `accelerate` 1.12.0 -> 1.16.0 (outside the advisory range); 270 backend tests pass. `torch==2.10.0` kept: the CVE is local-only and low, and torchaudio's latest release (2.11.1) targets torch 2.11 ABI, so a 2.13 jump would risk the audio VAE unverified.
+
+## [2026-12-14] action | LTX-2 requires-python 3.11 to clear remaining Dependabot alerts
+- The last 100 LTX-2 alerts were Python 3.10-only resolutions (Pillow 12.3.0, filelock 4.1.0, virtualenv 21.14.5) whose fixed releases require Python >= 3.11. The repo documents and CI-tests Python 3.12, so the three LTX-2 packages now declare `requires-python = ">=3.11"`; `uv lock` collapses to single patched resolutions and `uv lock --check` passes.
