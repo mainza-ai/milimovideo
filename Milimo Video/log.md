@@ -1994,3 +1994,6 @@ Documentation pass over the delivered performance/memory work:
 
 ## [2026-12-14] action | LTX-2 requires-python 3.11 to clear remaining Dependabot alerts
 - The last 100 LTX-2 alerts were Python 3.10-only resolutions (Pillow 12.3.0, filelock 4.1.0, virtualenv 21.14.5) whose fixed releases require Python >= 3.11. The repo documents and CI-tests Python 3.12, so the three LTX-2 packages now declare `requires-python = ">=3.11"`; `uv lock` collapses to single patched resolutions and `uv lock --check` passes.
+
+## [2026-12-15] action | Tauri stack to gtk 0.19 / glib 0.22 closes glib alert
+- `tauri` 2.12.6 -> 2.13.1, `wry` 0.57.2 -> 0.58.2, `tauri-plugin-dialog` 2.8.4 -> 2.9.0. The newer stack uses gtk 0.19, which depends on glib 0.22 (the advisory is fixed in glib 0.20), so `glib` 0.18.5 -> 0.22.11 in `web-app/src-tauri/Cargo.lock`. `cargo check` passes on macOS.
