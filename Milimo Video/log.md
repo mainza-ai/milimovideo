@@ -1997,3 +1997,6 @@ Documentation pass over the delivered performance/memory work:
 
 ## [2026-12-15] action | Tauri stack to gtk 0.19 / glib 0.22 closes glib alert
 - `tauri` 2.12.6 -> 2.13.1, `wry` 0.57.2 -> 0.58.2, `tauri-plugin-dialog` 2.8.4 -> 2.9.0. The newer stack uses gtk 0.19, which depends on glib 0.22 (the advisory is fixed in glib 0.20), so `glib` 0.18.5 -> 0.22.11 in `web-app/src-tauri/Cargo.lock`. `cargo check` passes on macOS.
+
+## [2026-12-15] action | torch 2.13 upgrade clears the last Dependabot alert
+- The LTX 2.5+ runtime uses the diffusers adapter, so the torchaudio ABI concern no longer blocks the torch bump. `torch` 2.10.0 -> 2.13.0, `torchvision` 0.25.0 -> 0.28.0, `torchaudio` 2.10.0 -> 2.11.1 in `backend/requirements.txt` and the studio venv. MPS matmul and torchaudio resample smoke checks pass, `pip check` is clean, and all 270 backend tests pass.

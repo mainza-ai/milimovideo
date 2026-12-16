@@ -4,9 +4,9 @@ python-multipart>=0.0.9
 requests>=2.31
 huggingface_hub>=0.24
 # hf_transfer is optional; enable it with MILIMO_HF_TRANSFER=1.
-torch==2.10.0
-torchvision==0.25.0
-torchaudio==2.10.0
+torch==2.13.0
+torchvision==0.28.0
+torchaudio==2.11.1
 numpy
 Pillow
 psutil
